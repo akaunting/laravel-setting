@@ -40,6 +40,13 @@ if (!function_exists('setting')) {
             return $setting;
         }
 
-        return $setting->get($key, $default);
+        try {
+
+            return $setting->get($key, $default);
+
+        }catch (\Exception $exception){
+
+            return $default;
+        }
     }
 }
